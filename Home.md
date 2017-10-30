@@ -16,3 +16,11 @@ Hozzáadtam egy új tesztosztályt ami a helloworld kiírást teszteli, ez elég
 
 Kipróbáltam a @Before és az @After működését is. A @BeforeClass és az @AfterClass működését nem, viszont utána néztem, mikor használjuk őket. Ezek csak egyszer futnak le, olyankor lehet rá szükség, mikor valami számításigényes feladatot akarunk használni és sok tesztünk van.
 
+4 hét.
+
+Az eredeti projektemet nem találtam alkalmasnak a feladat elvégzésére, így ezen dolgoztam: https://github.com/FTSRG/swsv-labs/tree/master/development-testing/hu.bme.mit.spaceship.
+
+A feladatom az volt, hogy mockito (http://site.mockito.org/) segítségével írjak izolált teszteket. A mockito-t több módon is próbáltam hozzáadni a projektemhez, de nem sikerült működére bírnom. Utána olvasva rájöttem, hogy nekem nem a core, hanem az all verzióra van szükségem, így azt hozzáadtam a projekthez maven könyvtárként. Innentől kezdve tudtam használni a mockito funkcióit. 
+A tesztelendő osztály egy űrhajó volt, ami rakétákat tudott kilőni két rakétatárolóból. A rakétatárolók működését szimuláltam a mockito segítségével, így a tesztek során azok biztosan úgy működtek, ahogyan szerettem volna. Az űrhajóban azonban nem tudtam lecserélni a rakétatárakat, ugyanis azok private attribútumok voltak.  Megváltoztattam őket protected-re és létrehoztam egy TestShip osztályt, ami a tesztelendő űrhajóból származott. Az új osztályom rendelkezett egy metódussal, ami beállította a kívánt rakétatárolókat az osztályhoz.
+
+Mockito segítségével be tudtam állítani, mi legyen egy-egy függvény kívánt visszatérési értéke, ha meghívásra kerülnek. Ezt a when(mockolt osztály.függvény).thenReturn(kívánt visszatérési érték); alakban tudtam megtenni. Azt a funkciót, ami megmondja egy adott eljárás milyen argumentummal lett meghívva nem próbáltam ki, mert nem volt rá szükség a feladatom megoldásához.
